@@ -1,0 +1,27 @@
+from grog import generate_response
+
+def prompt_engineering_exercise():
+    print("--- AI Prompt Engineering Exercise ---")
+    
+    print("\n1. Start by entering a vague prompt like: 'Tell me about technology'")
+    vague = input("Enter your vague prompt: ")
+    print("\n[AI Response]")
+    print(generate_response(vague))
+
+    print("\n2. Now, refine the prompt to make it more specific like: 'Explain how AI works in self-driving cars'")
+    specific = input("Enter your specific prompt: ")
+    print("\n[AI Response]")
+    print(generate_response(specific))
+
+    print("\n3. Then, add context to your prompt like: 'Given the advancements in autonomous vehicles, explain how AI is used in self-driving cars to make real-time driving decisions'")
+    context = input("Enter your prompt with context: ")
+    print("\n[AI Response]")
+    print(generate_response(context))
+
+    print("\n--- Reflection ---")
+    print("1. How did the AI's response change when the prompt was made more specific?")
+    print("2. How did the AI's response improve with the added context?")
+    print("3. Which prompt produced the most relevant and tailored response? Why?")
+
+if __name__ == "__main__":
+    prompt_engineering_exercise()
