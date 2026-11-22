@@ -1,0 +1,46 @@
+from grog import generate_response
+# switch to:
+# from hf import generate_response
+def reinforcement_learning_activity():
+    print("\n=== REINFORCEMENT LEARNING ACTIVITY ===\n")
+    prompt=input("enter a prompt")
+    if not prompt:
+        print("Pls enter a prompt to run the activity")
+        return
+    initialresponse=generate_response(prompt,temperature=0.5,max_tokens=512)
+    print("initial ai response",initialresponse)
+    try:
+        rating = int(input("Rate the response from 1 (bad) to 5 (good): ").strip())
+        if rating < 1 or rating > 5:
+            rating = 3
+    except ValueError:
+        print("invalid rating")
+        rating = 3
+    feedback = input("Provide feedback for improvement: ").strip()
+    improved_response = f"{initialresponse} (Improved with your feedback: {feedback})"
+    print("improved ai response is as follows",improved_response)
+def role_based_prompt_activity():
+    print("\n=== ROLE-BASED PROMPTS ACTIVITY ===\n")
+    category=input("Enter a category i.e science,history etc:")
+    item=input(f"enter a specific {category} topic:")
+    if not category or not item:
+        print("please fill both the category")
+        return
+    teacher_prompt = f"You are a teacher. Explain {item} in simple terms."
+    expert_prompt = f"You are an expert in {category}. Explain {item} in a detailed, technical manner."
+    t_response=generate_response(teacher_prompt,temperature=0.6,max_tokens=512)
+    e_response=generate_response(expert_prompt,temperature=0.7,max_tokens=1024)
+    print("Teacher point of view is:",t_response)
+    print("expert opinion is ",e_response)
+def run_activity():
+    print("\n=== AI Learning Activity ===")
+    print("Choose an activity:")
+    print("1:Reinforcement learning /n 2: Role based prompt")
+    option=int(input("enter your choice(1-2)"))
+    if option==1:
+        reinforcement_learning_activity()
+    if option==2:
+            role_based_prompt_activity()
+    else:
+        print("invalid input")
+run_activity()
