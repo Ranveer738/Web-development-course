@@ -1,0 +1,59 @@
+from grog import generate_response
+
+def getessaydetails():
+    print("Ai writing assistant ")
+    topic=input("enter essay topic:")
+    essay_type=input("mention the essay type you are writing:")
+    lengths=["300 words","900 words","1200 words","2000 words"]
+    print("Select essay word count")
+    for i,l in enumerate(lengths,1):
+        print(f"{i}-{l}")
+    try:
+        idx=int(input(">"))
+        length=lengths[idx-1] if 1<=idx<=len(lengths) else "300 words"
+    except ValueError:
+        length="300 words"
+    target_audience=input("Target audience (example:common man,high school students)")
+    return {"topic":topic,"essay_type":essay_type,"length":length,"target_Audience":target_audience}
+def generating_essay(details):
+    temp=float(input("enter the temperature(0.1-structured,0.7-creative)"))
+    intro=f"write a introduction for {details['essay_type']} essay about {details['topic']} on the topic of {details['length']}"
+    i=generate_response(intro,temperature=temp,max_tokens=1024)
+    print("generated introduction\n")
+    print(i)
+    choice=int(input("would you like the body written as 1.full draft or 2.step by step"))
+    if choice==1:
+        body_p = f"Write a full body for an essay on {details['topic']} with the stance of {details['target_audience']}."
+        body=generate_response(body_p,temperature=temp,max_tokens=512)
+        print("generated full body\n")
+        print(body)
+    else:
+        step_p = f"Write step-by-step arguments for an essay on {details['topic']}. Provide evidence and reasoning."
+        abcd=generate_response(step_p,temperature=temp,max_tokens=512)
+        print("generated full arguments\n")
+        print(abcd)
+    concl_p = f"Write a conclusion for an {details['essay_type']} essay about {details['topic']} with the stance of {details['target_audience']}."
+    c=generate_response(concl_p,temperature=temp,max_tokens=512)
+    print("generated conclusion \n")
+    print(concl_p)
+def feedback():
+    rating=float(input("rate the above response from[1.0 to 5.0]"))
+    if rating!=5.0:
+        review=input("provide feedback(tone,structure)")
+        print(f"thank you for your feedback {feedback}")
+    else:
+        print("Thank you  the essay looks good")
+def run_activity():
+    print("welcome to the ai writing assistant")
+    details=getessaydetails()
+    
+    if not details["topic"] or not details["essay_type"]:
+
+        print("Please provide at least a topic and essay type to continue.")
+
+        return
+
+    generating_essay(details)
+
+    feedback()
+run_activity()
